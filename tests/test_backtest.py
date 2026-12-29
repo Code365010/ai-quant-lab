@@ -45,3 +45,13 @@ def test_backtest_respects_strategy_specific_exit_signal():
     result = run_strategy_backtest(close, open_, low, entry, exit_)
 
     assert result["equity_curve"][1]["positions"] == 0
+
+def test_backtest_can_liquidate_at_end_of_validation_window():
+    close, open_, low, entry, exit_ = _fixture()
+    result = run_strategy_backtest(
+        close, open_, low, entry, exit_, liquidate_at_end=True
+    )
+    final = result["equity_curve"][-1]
+    assert final["positions"] == 0
+    assert final["market_value"] == 0
+    assert final["cash"] == final["equity"]
