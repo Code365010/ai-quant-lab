@@ -13,7 +13,7 @@ DEFAULT_EQUITY_ETFS = (
     "XLP", "XLY", "XLU", "XLB", "XLRE", "SMH", "IGV", "IHI",
     "KRE", "XBI", "EFA", "EEM", "VNQ",
 )
-DEFAULT_DEFENSIVE_ETFS = ("IEF", "GLD", "SHY", "BIL")
+DEFAULT_DEFENSIVE_ETFS = ("IEF", "GLD", "SHY", "BIL", "TLT", "TIP", "USMV")
 
 
 def build_rotation_signals(
@@ -94,7 +94,7 @@ def _candidate_grid() -> list[dict]:
     return [
         {"top_k": k, "weights": weights}
         for k, weights in itertools.product(
-            (2, 3, 4),
+            (3, 4, 5),
             ((0.2, 0.3, 0.5), (1 / 3, 1 / 3, 1 / 3), (0.1, 0.2, 0.7)),
         )
     ]
@@ -176,6 +176,10 @@ def run_rotation_walk_forward(
             "spy_return": tested["benchmark_total_return"],
             "excess_vs_spy": tested["excess_return"],
             "observations": tested["observations"],
+            "average_exposure": round(sum(
+                row["market_value"] / row["equity"] if row["equity"] else 0.0
+                for row in tested.get("equity_curve", [])
+            ) / max(1, len(tested.get("equity_curve", []))), 4),
         })
         start = end
 
@@ -190,7 +194,7 @@ def run_rotation_walk_forward(
     oos_stats, spy_stats = stats(oos), stats(spy)
     return {
         "status": "complete",
-        "method": "expanding five-year initial training; sequential six-month held-out blocks",
+        "method": "expanding five-year initial training; sequential six-month held-out blocks; up to five 20%-weight positions",
         "initial_training_observations": initial_train,
         "test_window_observations": test_window,
         "candidate_count": len(candidates),
