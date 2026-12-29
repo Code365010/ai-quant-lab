@@ -2,6 +2,8 @@ name: Daily paper research
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "reports/**"
   workflow_dispatch:
   schedule:
     - cron: "30 23 * * 1-5"
