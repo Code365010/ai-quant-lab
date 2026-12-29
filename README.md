@@ -71,3 +71,8 @@ The research workflow now includes a sector and defensive ETF rotation candidate
 The rotation candidate uses an expanding training window (five years by default), selects among nine predefined rank/weight configurations using training data only, and tests the selected configuration on sequential six-month held-out blocks. The data download window is extended to ten years and the ETF universe includes sector, style, international, and defensive funds.
 
 This remains an experimental candidate, not a discovered or proven SPY-beating strategy. Yahoo Finance history and adjusted OHLC fields require validation; the current universe is not point-in-time and may contain survivorship/selection bias. The rotation signal uses a daily ranking snapshot with next-open fills and a simplified five-position simulator, not a production monthly rebalance engine. The first eligible OOS report must be reviewed before making any performance claim. A long backtest is not a substitute for live forward paper observations.
+
+
+### v0.6.1 exposure correction
+
+The first ten-year walk-forward result showed the rotation candidate was structurally underinvested: the candidate grid only permitted two to four positions while the shared simulator capped each position at 20% of equity. The candidate grid now includes five positions, allowing up to 100% gross exposure when five qualifying assets exist. The defensive universe was expanded with TLT, TIP, and USMV. Fold reports now include average invested exposure. This is a methodological correction to test, not evidence of improved returns.
