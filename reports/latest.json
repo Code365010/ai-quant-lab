@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-29T09:00:37.848648+00:00",
+  "generated_at": "2026-12-29T09:02:54.265915+00:00",
   "mode": "research_only",
   "benchmark": "SPY",
   "data_status": "complete",
   "data_failures": {},
   "strategies": {
     "momentum": {
-      "total_return": 0.3050105143926971,
-      "annualized_return": 0.14389519020707398,
-      "volatility": 0.16103933462844794,
-      "sharpe": 0.9158052943874796,
-      "max_drawdown": -0.16187921852345866
+      "total_return": 0.30501048021027843,
+      "annualized_return": 0.14389517507581684,
+      "volatility": 0.16103933378478516,
+      "sharpe": 0.9158052139478015,
+      "max_drawdown": -0.1618792483278395
     },
     "mean_reversion": {
-      "total_return": 0.029058126141932483,
-      "annualized_return": 0.014570609698458137,
-      "volatility": 0.11623313811719979,
-      "sharpe": 0.18236038060260046,
-      "max_drawdown": -0.1306059054957338
+      "total_return": 0.02905807348313183,
+      "annualized_return": 0.014570583479626364,
+      "volatility": 0.11623311584756321,
+      "sharpe": 0.18236017096699728,
+      "max_drawdown": -0.1306058933542651
     }
   },
   "latest_signals": {
