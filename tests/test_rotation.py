@@ -28,3 +28,10 @@ def test_rotation_walk_forward_requires_long_history():
     close = pd.DataFrame({"SPY": np.linspace(100, 150, 500), "QQQ": np.linspace(50, 90, 500)}, index=idx)
     result = run_rotation_walk_forward(close, close, close)
     assert result["status"] == "insufficient_history"
+
+ 
+def test_candidate_grid_includes_fully_invested_five_asset_portfolio():
+    from ai_quant_lab.rotation import _candidate_grid
+    candidates = _candidate_grid()
+    assert any(candidate["top_k"] == 5 for candidate in candidates)
+    assert all(1 <= candidate["top_k"] <= 5 for candidate in candidates)
