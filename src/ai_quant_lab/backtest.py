@@ -22,6 +22,7 @@ def run_strategy_backtest(
     exit_signals: pd.DataFrame,
     benchmark: str = "SPY",
     max_hold_days: int = MAX_HOLD_DAYS,
+    liquidate_at_end: bool = False,
 ) -> dict:
     """Replay one strategy with cash accounting and signals known at prior close.
 
@@ -130,6 +131,29 @@ def run_strategy_backtest(
         )
         equity_rows.append({"date": day, "equity": cash + market_value, "cash": cash,
                             "market_value": market_value, "positions": len(positions)})
+
+    # Walk-forward folds are independent test portfolios; close any residual holdings
+    # at the final close so the next fold starts flat and includes exit costs.
+    if liquidate_at_end and equity_rows:
+        last_day = dates[-1]
+        for ticker in list(positions):
+            if ticker not in close.columns or pd.isna(close.at[last_day, ticker]):
+                continue
+            pos = positions.pop(ticker)
+            fill = float(close.at[last_day, ticker]) * (1 - SLIPPAGE_RATE)
+            proceeds = pos["shares"] * fill
+            cash += proceeds - proceeds * FEE_RATE
+        remaining_value = sum(
+            p["shares"] * float(close.at[last_day, ticker])
+            for ticker, p in positions.items()
+            if ticker in close.columns and pd.notna(close.at[last_day, ticker])
+        )
+        equity_rows[-1].update({
+            "equity": cash + remaining_value,
+            "cash": cash,
+            "market_value": remaining_value,
+            "positions": len(positions),
+        })
 
     curve = pd.DataFrame(equity_rows).set_index("date") if equity_rows else pd.DataFrame(
         columns=["equity", "cash", "market_value", "positions"]
