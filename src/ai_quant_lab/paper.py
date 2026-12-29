@@ -95,7 +95,7 @@ def process_latest_session(state: dict, close: pd.DataFrame, open_: pd.DataFrame
     state["snapshot"] = {"as_of": date_s, "cash": round(cash, 2), "market_value": round(market_value, 2),
                          "equity": round(equity, 2), "total_return": round(equity / STARTING_CASH - 1, 6),
                          "open_positions": len(holdings), "positions": holdings, "trades_count": len(trades),
-                         "trades": trades[-50:], "status": "persistent_simulation",
+                         "trades": trades[-50:], "status": "persistent_simulation", "starting_cash": STARTING_CASH,
                          "rules": {"max_positions": MAX_POSITIONS, "max_position_weight": MAX_WEIGHT, "stop_loss": STOP_LOSS,
                                    "max_hold_days": MAX_HOLD_DAYS, "fee_rate_per_side": FEE_RATE, "execution": "next session open"}}
     return state
