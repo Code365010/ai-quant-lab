@@ -94,7 +94,7 @@ def process_latest_session(state: dict, close: pd.DataFrame, open_: pd.DataFrame
         if op <= stop: reason, reference_fill = "stop_loss_gap", op
         elif lo <= stop: reason, reference_fill = "stop_loss", stop
         elif bool(exit_signal.at[prior, ticker]): reason, reference_fill = "strategy_exit", op
-        elif int(pos["age"]) >= MAX_HOLD_DAYS: reason, reference_fill = "max_hold", op
+        elif int(pos["age"]) + 1 >= MAX_HOLD_DAYS: reason, reference_fill = "max_hold", op
         if reason:
             fill = reference_fill * (1 - SLIPPAGE_RATE)
             proceeds = float(pos["shares"]) * fill
