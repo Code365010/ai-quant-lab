@@ -27,6 +27,7 @@ def simulate_paper_portfolio(close: pd.DataFrame, open_: pd.DataFrame, low: pd.D
         date = close.index[i]
         prior = close.index[i - 1]
         # Exit on prior completed-bar signal, stop-loss breach, or maximum holding period.
+        exited_today = set()
         for ticker in list(positions):
             pos = positions[ticker]
             if ticker not in open_.columns or pd.isna(open_.at[date, ticker]):
@@ -54,6 +55,7 @@ def simulate_paper_portfolio(close: pd.DataFrame, open_: pd.DataFrame, low: pd.D
                                "pnl": round((fill - pos["entry_price"]) * pos["shares"] - fee
                                             - pos["entry_fee"], 2)})
                 del positions[ticker]
+                exited_today.add(ticker)
             else:
                 pos["age"] += 1
 
@@ -61,7 +63,7 @@ def simulate_paper_portfolio(close: pd.DataFrame, open_: pd.DataFrame, low: pd.D
         for ticker in close.columns:
             if len(positions) >= MAX_POSITIONS:
                 break
-            if ticker in positions or ticker not in open_.columns or not bool(entry.at[prior, ticker]):
+            if ticker in positions or ticker in exited_today or ticker not in open_.columns or not bool(entry.at[prior, ticker]):
                 continue
             if pd.isna(open_.at[date, ticker]):
                 continue
