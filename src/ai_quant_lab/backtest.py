@@ -42,6 +42,7 @@ def run_strategy_backtest(
     cash = INITIAL_CASH
     positions: dict[str, dict] = {}
     equity_rows = []
+    trade_count = 0
 
     for i in range(1, len(dates)):
         day = dates[i]
@@ -69,6 +70,7 @@ def run_strategy_backtest(
                 fill = reference * (1 - SLIPPAGE_RATE)
                 proceeds = pos["shares"] * fill
                 cash += proceeds - proceeds * FEE_RATE
+                trade_count += 1
                 del positions[ticker]
             else:
                 pos["age"] += 1
@@ -102,6 +104,7 @@ def run_strategy_backtest(
             if shares <= 0:
                 continue
             cash -= budget
+            trade_count += 1
             positions[ticker] = {
                 "shares": shares,
                 "entry": fill,
@@ -122,6 +125,7 @@ def run_strategy_backtest(
                 fill = reference * (1 - SLIPPAGE_RATE)
                 proceeds = pos["shares"] * fill
                 cash += proceeds - proceeds * FEE_RATE
+                trade_count += 1
                 del positions[ticker]
 
         market_value = sum(
@@ -143,6 +147,7 @@ def run_strategy_backtest(
             fill = float(close.at[last_day, ticker]) * (1 - SLIPPAGE_RATE)
             proceeds = pos["shares"] * fill
             cash += proceeds - proceeds * FEE_RATE
+            trade_count += 1
         remaining_value = sum(
             p["shares"] * float(close.at[last_day, ticker])
             for ticker, p in positions.items()
@@ -171,6 +176,8 @@ def run_strategy_backtest(
     strategy_stats = stats(strategy_returns)
     benchmark_stats = stats(benchmark_returns)
     strategy_stats["ending_equity"] = float(curve["equity"].iloc[-1]) if not curve.empty else INITIAL_CASH
+    strategy_stats["trade_count"] = trade_count
+    strategy_stats["round_trips"] = trade_count // 2
     strategy_stats["benchmark_total_return"] = benchmark_stats["total_return"]
     strategy_stats["excess_return"] = strategy_stats["total_return"] - benchmark_stats["total_return"]
     strategy_stats["benchmark_sharpe"] = benchmark_stats["sharpe"]
