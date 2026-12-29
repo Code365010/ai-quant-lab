@@ -96,6 +96,7 @@ def run_walk_forward(
                     signals[exit_name].reindex(train_idx),
                     benchmark=benchmark,
                     max_hold_days=max_hold,
+                    liquidate_at_end=True,
                 )
                 score = _score(train)
                 if best is None or score > best["score"]:
@@ -112,6 +113,7 @@ def run_walk_forward(
                 signals[exit_name].reindex(test_execution_idx),
                 benchmark=benchmark,
                 max_hold_days=max_hold,
+                liquidate_at_end=True,
             )
             all_oos.extend(tested.get("daily_returns", []))
             all_benchmark.extend(tested.get("benchmark_daily_returns", []))
