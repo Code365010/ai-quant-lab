@@ -135,13 +135,11 @@ def run_strategy_backtest(
         strategy_returns = pd.Series(dtype=float)
         benchmark_returns = pd.Series(dtype=float)
     else:
-        strategy_returns = curve["equity"].pct_change().dropna()
-        if len(curve) > 0:
-            first_day = dates[0]
-            benchmark_prices = close.loc[first_day:curve.index[-1], benchmark]
-            benchmark_returns = benchmark_prices.pct_change().reindex(strategy_returns.index).dropna()
-        else:
-            benchmark_returns = pd.Series(dtype=float)
+        prior_equity = pd.Series([INITIAL_CASH], index=[dates[0]])
+        equity_with_baseline = pd.concat([prior_equity, curve["equity"]])
+        strategy_returns = equity_with_baseline.pct_change().dropna()
+        benchmark_prices = close.loc[dates[0]:curve.index[-1], benchmark]
+        benchmark_returns = benchmark_prices.pct_change().reindex(strategy_returns.index).dropna()
 
     strategy_stats = stats(strategy_returns)
     benchmark_stats = stats(benchmark_returns)
