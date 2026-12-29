@@ -33,7 +33,7 @@ def build_signals(
         momentum &= returns.gt(benchmark_return, axis=0)
     if momentum_regime_filter and benchmark in close:
         regime = close[benchmark].gt(close[benchmark].rolling(200).mean())
-        momentum &= regime, axis=0
+        momentum = momentum.mul(regime, axis=0).fillna(False)
 
     mr_mid = close.rolling(bollinger_window).mean()
     mr_lower = mr_mid - bollinger_std * close.rolling(bollinger_window).std()
