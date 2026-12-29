@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-29T09:29:19.344026+00:00",
+  "generated_at": "2026-12-29T09:32:40.809757+00:00",
   "mode": "research_only",
   "benchmark": "SPY",
   "data_status": "complete",
   "data_failures": {},
   "strategies": {
     "momentum": {
-      "total_return": 0.30501009520941547,
-      "annualized_return": 0.14389500465055938,
-      "volatility": 0.16103928459128003,
-      "sharpe": 0.9158045192076268,
-      "max_drawdown": -0.16187921852345932
+      "total_return": 0.3050105323610557,
+      "annualized_return": 0.14389519816098306,
+      "volatility": 0.16103929596099142,
+      "sharpe": 0.9158055175868598,
+      "max_drawdown": -0.16187921852345832
     },
     "mean_reversion": {
-      "total_return": 0.029057982564779872,
-      "annualized_return": 0.014570538211351902,
-      "volatility": 0.1162330967513725,
-      "sharpe": 0.18235979757019985,
-      "max_drawdown": -0.1306060570176797
+      "total_return": 0.02905810525493635,
+      "annualized_return": 0.014570599298816767,
+      "volatility": 0.11623307069463593,
+      "sharpe": 0.1823603294094034,
+      "max_drawdown": -0.13060581120138148
     }
   },
   "latest_signals": {
@@ -30,527 +30,98 @@
     "mean_reversion": []
   },
   "paper_portfolio": {
-    "status": "simulated",
     "as_of": "2026-12-28",
-    "starting_cash": 10000.0,
-    "cash": 6986.27,
-    "market_value": 4683.34,
-    "equity": 11669.62,
-    "total_return": 0.166962,
-    "open_positions": 2,
+    "cash": 0.0,
+    "market_value": 10031.87,
+    "equity": 10031.87,
+    "total_return": 0.003187,
+    "open_positions": 5,
     "positions": [
       {
+        "ticker": "QQQ",
+        "shares": 2.955974,
+        "entry_price": 676.19,
+        "last_price": 678.67,
+        "market_value": 2006.13,
+        "stop_price": 622.0948,
+        "unrealized_pnl": 6.13,
+        "entry_date": "2026-12-28",
+        "holding_days": 0
+      },
+      {
+        "ticker": "XLI",
+        "shares": 11.814792,
+        "entry_price": 169.39,
+        "last_price": 169.66,
+        "market_value": 2004.5,
+        "stop_price": 155.8388,
+        "unrealized_pnl": 1.99,
+        "entry_date": "2026-12-28",
+        "holding_days": 0
+      },
+      {
         "ticker": "AMZN",
-        "shares": 8.556065,
+        "shares": 7.355423,
         "entry_price": 272.14,
         "last_price": 274.04,
-        "market_value": 2344.7,
+        "market_value": 2015.68,
         "stop_price": 250.3688,
-        "unrealized_pnl": 14.86,
+        "unrealized_pnl": 12.77,
         "entry_date": "2026-12-28",
         "holding_days": 0
       },
       {
         "ticker": "GOOGL",
-        "shares": 8.059829,
+        "shares": 6.928822,
         "entry_price": 289.3,
         "last_price": 290.16,
-        "market_value": 2338.64,
+        "market_value": 2010.47,
         "stop_price": 266.156,
-        "unrealized_pnl": 5.53,
+        "unrealized_pnl": 4.76,
+        "entry_date": "2026-12-28",
+        "holding_days": 0
+      },
+      {
+        "ticker": "META",
+        "shares": 2.736343,
+        "entry_price": 726.4,
+        "last_price": 729.11,
+        "market_value": 1995.09,
+        "stop_price": 668.288,
+        "unrealized_pnl": 6.22,
         "entry_date": "2026-12-28",
         "holding_days": 0
       }
     ],
-    "trades_count": 2172,
+    "trades_count": 5,
     "trades": [
       {
-        "date": "2026-12-02",
-        "ticker": "XLI",
-        "side": "BUY",
-        "shares": 14.140829,
-        "price": 169.4019,
-        "fee": 1.44,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-03",
-        "ticker": "COST",
-        "side": "SELL",
-        "shares": 2.21989,
-        "price": 1085.55,
-        "fee": 1.45,
-        "reason": "strategy_exit",
-        "pnl": 19.43
-      },
-      {
-        "date": "2026-12-03",
-        "ticker": "XLI",
-        "side": "SELL",
-        "shares": 14.140829,
-        "price": 169.9402,
-        "fee": 1.44,
-        "reason": "strategy_exit",
-        "pnl": 4.73
-      },
-      {
-        "date": "2026-12-03",
-        "ticker": "XLF",
-        "side": "BUY",
-        "shares": 42.924683,
-        "price": 55.9023,
-        "fee": 1.44,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-03",
-        "ticker": "AMZN",
-        "side": "BUY",
-        "shares": 9.331021,
-        "price": 258.13,
-        "fee": 1.45,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-04",
-        "ticker": "XLI",
-        "side": "BUY",
-        "shares": 13.978285,
-        "price": 171.6146,
-        "fee": 1.44,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-04",
-        "ticker": "COST",
-        "side": "BUY",
-        "shares": 2.161271,
-        "price": 1109.96,
-        "fee": 1.44,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-07",
-        "ticker": "AMZN",
-        "side": "SELL",
-        "shares": 9.331021,
-        "price": 255.83,
-        "fee": 1.43,
-        "reason": "strategy_exit",
-        "pnl": -24.34
-      },
-      {
-        "date": "2026-12-07",
-        "ticker": "XLI",
-        "side": "SELL",
-        "shares": 13.978285,
-        "price": 168.3952,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": -47.85
-      },
-      {
-        "date": "2026-12-07",
-        "ticker": "COST",
-        "side": "SELL",
-        "shares": 2.161271,
-        "price": 1118.0,
-        "fee": 1.45,
-        "reason": "strategy_exit",
-        "pnl": 14.49
-      },
-      {
-        "date": "2026-12-07",
-        "ticker": "XLV",
-        "side": "BUY",
-        "shares": 12.840315,
-        "price": 185.6525,
-        "fee": 1.43,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-07",
-        "ticker": "MSFT",
-        "side": "BUY",
-        "shares": 5.206523,
-        "price": 457.3,
-        "fee": 1.43,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-08",
-        "ticker": "AAPL",
-        "side": "SELL",
-        "shares": 6.648052,
-        "price": 350.63,
-        "fee": 1.4,
-        "reason": "strategy_exit",
-        "pnl": -58.81
-      },
-      {
-        "date": "2026-12-08",
-        "ticker": "XLV",
-        "side": "SELL",
-        "shares": 12.840315,
-        "price": 184.3876,
-        "fee": 1.42,
-        "reason": "strategy_exit",
-        "pnl": -19.09
-      },
-      {
-        "date": "2026-12-08",
-        "ticker": "MSFT",
-        "side": "SELL",
-        "shares": 5.206523,
-        "price": 461.89,
-        "fee": 1.44,
-        "reason": "strategy_exit",
-        "pnl": 21.03
-      },
-      {
-        "date": "2026-12-08",
-        "ticker": "COST",
-        "side": "BUY",
-        "shares": 2.185764,
-        "price": 1092.78,
-        "fee": 1.43,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-09",
-        "ticker": "AAPL",
-        "side": "BUY",
-        "shares": 6.749277,
-        "price": 353.56,
-        "fee": 1.43,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-09",
-        "ticker": "META",
-        "side": "BUY",
-        "shares": 3.608239,
-        "price": 661.4444,
-        "fee": 1.43,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-10",
-        "ticker": "AAPL",
-        "side": "SELL",
-        "shares": 6.749277,
-        "price": 348.2,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": -39.02
-      },
-      {
-        "date": "2026-12-10",
-        "ticker": "META",
-        "side": "SELL",
-        "shares": 3.608239,
-        "price": 656.1085,
-        "fee": 1.42,
-        "reason": "strategy_exit",
-        "pnl": -22.11
-      },
-      {
-        "date": "2026-12-11",
-        "ticker": "XLF",
-        "side": "SELL",
-        "shares": 42.924683,
-        "price": 54.179,
-        "fee": 1.4,
-        "reason": "strategy_exit",
-        "pnl": -76.81
-      },
-      {
-        "date": "2026-12-14",
-        "ticker": "AAPL",
-        "side": "BUY",
-        "shares": 6.889882,
-        "price": 339.73,
-        "fee": 1.41,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-14",
-        "ticker": "META",
-        "side": "BUY",
-        "shares": 3.401785,
-        "price": 687.56,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-15",
-        "ticker": "AAPL",
-        "side": "SELL",
-        "shares": 6.889882,
-        "price": 332.21,
-        "fee": 1.37,
-        "reason": "strategy_exit",
-        "pnl": -54.59
-      },
-      {
-        "date": "2026-12-16",
-        "ticker": "COST",
-        "side": "SELL",
-        "shares": 2.185764,
-        "price": 1002.34,
-        "fee": 1.31,
-        "reason": "stop_loss_gap",
-        "pnl": -200.43
-      },
-      {
-        "date": "2026-12-16",
-        "ticker": "AAPL",
-        "side": "BUY",
-        "shares": 7.007845,
-        "price": 326.58,
-        "fee": 1.37,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-17",
-        "ticker": "META",
-        "side": "SELL",
-        "shares": 3.401785,
-        "price": 692.03,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": 12.39
-      },
-      {
-        "date": "2026-12-17",
-        "ticker": "AAPL",
-        "side": "SELL",
-        "shares": 7.007845,
-        "price": 326.05,
-        "fee": 1.37,
-        "reason": "strategy_exit",
-        "pnl": -6.46
-      },
-      {
-        "date": "2026-12-17",
-        "ticker": "COST",
-        "side": "BUY",
-        "shares": 2.286959,
-        "price": 1010.24,
-        "fee": 1.39,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-18",
-        "ticker": "COST",
-        "side": "SELL",
-        "shares": 2.286959,
-        "price": 1025.41,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": 31.9
-      },
-      {
-        "date": "2026-12-18",
-        "ticker": "META",
-        "side": "BUY",
-        "shares": 3.259544,
-        "price": 710.76,
-        "fee": 1.39,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-21",
-        "ticker": "META",
-        "side": "SELL",
-        "shares": 3.259544,
-        "price": 725.08,
-        "fee": 1.42,
-        "reason": "strategy_exit",
-        "pnl": 43.87
-      },
-      {
-        "date": "2026-12-21",
-        "ticker": "AMZN",
-        "side": "BUY",
-        "shares": 8.681857,
-        "price": 267.86,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-22",
-        "ticker": "AMZN",
-        "side": "SELL",
-        "shares": 8.681857,
-        "price": 270.8,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": 22.72
-      },
-      {
-        "date": "2026-12-22",
-        "ticker": "QQQ",
-        "side": "BUY",
-        "shares": 3.476668,
-        "price": 670.2,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-22",
-        "ticker": "XLI",
-        "side": "BUY",
-        "shares": 14.071689,
-        "price": 165.95,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-22",
-        "ticker": "META",
-        "side": "BUY",
-        "shares": 3.20173,
-        "price": 729.97,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-23",
-        "ticker": "QQQ",
-        "side": "SELL",
-        "shares": 3.476668,
-        "price": 668.0,
-        "fee": 1.39,
-        "reason": "strategy_exit",
-        "pnl": -10.44
-      },
-      {
-        "date": "2026-12-23",
-        "ticker": "XLI",
-        "side": "SELL",
-        "shares": 14.071689,
-        "price": 166.56,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": 5.78
-      },
-      {
-        "date": "2026-12-23",
-        "ticker": "META",
-        "side": "SELL",
-        "shares": 3.20173,
-        "price": 735.03,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": 13.39
-      },
-      {
-        "date": "2026-12-23",
-        "ticker": "AMZN",
-        "side": "BUY",
-        "shares": 8.538286,
-        "price": 273.1,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-24",
-        "ticker": "AMZN",
-        "side": "SELL",
-        "shares": 8.538286,
-        "price": 274.66,
-        "fee": 1.41,
-        "reason": "strategy_exit",
-        "pnl": 10.51
-      },
-      {
-        "date": "2026-12-24",
-        "ticker": "QQQ",
-        "side": "BUY",
-        "shares": 3.437018,
-        "price": 679.05,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-24",
-        "ticker": "XLI",
-        "side": "BUY",
-        "shares": 13.816702,
-        "price": 168.81,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
-        "date": "2026-12-24",
-        "ticker": "META",
-        "side": "BUY",
-        "shares": 3.186048,
-        "price": 731.77,
-        "fee": 1.4,
-        "reason": "signal_entry",
-        "pnl": null
-      },
-      {
         "date": "2026-12-28",
         "ticker": "QQQ",
-        "side": "SELL",
-        "shares": 3.437018,
+        "side": "BUY",
+        "shares": 2.955974,
         "price": 676.19,
-        "fee": 1.39,
-        "reason": "strategy_exit",
-        "pnl": -12.63
+        "fee": 1.2,
+        "reason": "signal_entry",
+        "pnl": null
       },
       {
         "date": "2026-12-28",
         "ticker": "XLI",
-        "side": "SELL",
-        "shares": 13.816702,
+        "side": "BUY",
+        "shares": 11.814792,
         "price": 169.39,
-        "fee": 1.4,
-        "reason": "strategy_exit",
-        "pnl": 5.21
-      },
-      {
-        "date": "2026-12-28",
-        "ticker": "META",
-        "side": "SELL",
-        "shares": 3.186048,
-        "price": 726.4,
-        "fee": 1.39,
-        "reason": "strategy_exit",
-        "pnl": -19.9
+        "fee": 1.2,
+        "reason": "signal_entry",
+        "pnl": null
       },
       {
         "date": "2026-12-28",
         "ticker": "AMZN",
         "side": "BUY",
-        "shares": 8.556065,
+        "shares": 7.355423,
         "price": 272.14,
-        "fee": 1.4,
+        "fee": 1.2,
         "reason": "signal_entry",
         "pnl": null
       },
@@ -558,13 +129,25 @@
         "date": "2026-12-28",
         "ticker": "GOOGL",
         "side": "BUY",
-        "shares": 8.059829,
+        "shares": 6.928822,
         "price": 289.3,
-        "fee": 1.4,
+        "fee": 1.2,
+        "reason": "signal_entry",
+        "pnl": null
+      },
+      {
+        "date": "2026-12-28",
+        "ticker": "META",
+        "side": "BUY",
+        "shares": 2.736343,
+        "price": 726.4,
+        "fee": 1.19,
         "reason": "signal_entry",
         "pnl": null
       }
     ],
+    "status": "persistent_simulation",
+    "starting_cash": 10000.0,
     "rules": {
       "max_positions": 5,
       "max_position_weight": 0.2,
@@ -572,7 +155,16 @@
       "max_hold_days": 20,
       "fee_rate_per_side": 0.0006,
       "execution": "next session open"
-    }
+    },
+    "last_processed_date": "2026-12-28",
+    "equity_history": [
+      {
+        "date": "2026-12-28",
+        "equity": 10031.87,
+        "cash": 0.0,
+        "market_value": 10031.87
+      }
+    ]
   },
   "tickers_downloaded": [
     "SPY",
