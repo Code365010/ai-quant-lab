@@ -1,5 +1,16 @@
 name: Daily paper research
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/**"
+      - "src/**"
+      - "scripts/**"
+      - "tests/**"
+      - "app/**"
+      - "config/**"
+      - "pyproject.toml"
+      - "requirements.txt"
   workflow_dispatch:
   schedule:
     - cron: "30 23 * * 1-5"
