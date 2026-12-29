@@ -7,7 +7,7 @@ from ai_quant_lab.walk_forward import run_walk_forward
 
 def test_stats_counts_first_day_loss_in_max_drawdown():
     result = stats(pd.Series([-0.10, 0.05]))
-    assert result["max_drawdown"] == -0.10
+    assert abs(result["max_drawdown"] + 0.10) < 1e-12
 
 
 def test_walk_forward_selects_on_training_and_reports_held_out_block():
