@@ -72,9 +72,9 @@ def main():
         "latest_signals": {},
     }
 
-    for name, exit_name in [
-        ("momentum", "momentum_exit"),
-        ("mean_reversion", "mean_reversion_exit"),
+    for name, exit_name, max_hold_days in [
+        ("momentum", "momentum_exit", 20),
+        ("mean_reversion", "mean_reversion_exit", 5),
     ]:
         result = run_strategy_backtest(
             close=close,
@@ -83,6 +83,7 @@ def main():
             entry_signals=signals[name],
             exit_signals=signals[exit_name],
             benchmark="SPY",
+            max_hold_days=max_hold_days,
         )
         output["strategies"][name] = result
         output["latest_signals"][name] = [
