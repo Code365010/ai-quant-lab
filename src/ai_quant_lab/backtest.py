@@ -158,4 +158,13 @@ def run_strategy_backtest(
          "positions": int(row.positions)}
         for idx, row in curve.iterrows()
     ]
+    if not curve.empty:
+        benchmark_base = float(close.at[dates[0], benchmark])
+        strategy_stats["benchmark_curve"] = [
+            {"date": idx.date().isoformat(),
+             "equity": round(INITIAL_CASH * float(close.at[idx, benchmark]) / benchmark_base, 2)}
+            for idx in curve.index if pd.notna(close.at[idx, benchmark])
+        ]
+    else:
+        strategy_stats["benchmark_curve"] = []
     return strategy_stats
