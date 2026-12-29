@@ -1,4 +1,5 @@
 import pandas as pd
+from pathlib import Path
 from ai_quant_lab.paper import load_state, process_latest_session
 
 def test_persistent_state_processes_each_session_once(tmp_path):
@@ -42,3 +43,24 @@ def test_saved_state_round_trip_prevents_duplicate_session(tmp_path):
     repeated = process_latest_session(restored, close, close, close, signals)
     assert len(repeated["trades"]) == before
     assert repeated["last_processed_date"] == idx[-1].date().isoformat()
+
+
+def test_risk_sizing_slippage_and_benchmark_metrics():
+    idx = pd.date_range("2025-04-01", periods=2, freq="B")
+    close = pd.DataFrame({"SPY": [100.0, 101.0], "XYZ": [50.0, 52.0]}, index=idx)
+    op = pd.DataFrame({"SPY": [100.0, 101.0], "XYZ": [50.0, 50.0]}, index=idx)
+    low = op.copy()
+    false = pd.DataFrame(False, index=idx, columns=close.columns)
+    entry = false.copy()
+    entry.loc[idx[0], "XYZ"] = True
+    signals = {"momentum": entry, "mean_reversion": false,
+               "momentum_exit": false, "mean_reversion_exit": false}
+
+    state = load_state(Path("/nonexistent/ai_quant_lab_test_state.json"))
+    result = process_latest_session(state, close, op, low, signals)
+    buy = result["trades"][0]
+    assert buy["price"] > buy["reference_price"]  # buy-side slippage
+    assert buy["risk_budget"] == 50.0  # 0.5% of $10,000
+    assert result["snapshot"]["risk_metrics"]["risk_per_trade"] == 0.005
+    assert result["snapshot"]["benchmark_return"] == 0.0
+    assert result["snapshot"]["risk_metrics"]["gross_exposure_pct"] < 0.20
