@@ -149,7 +149,10 @@ def run_rotation_walk_forward(
                 best = {"params": params, "score": score, "train": result}
 
         execution_idx = close.index[start - 1:end]
-        sig = build_rotation_signals(close.loc[execution_idx], benchmark=benchmark, **best["params"])
+        # Compute rolling indicators on the full historical series, then slice the
+        # held-out dates. All indicators are backward-looking, so this preserves
+        # warm-up history without exposing future prices to a test-date signal.
+        sig = build_rotation_signals(close, benchmark=benchmark, **best["params"])
         tested = run_strategy_backtest(
             close.loc[execution_idx], open_.reindex(execution_idx), low.reindex(execution_idx),
             sig["entry"], sig["exit"], benchmark=benchmark,
