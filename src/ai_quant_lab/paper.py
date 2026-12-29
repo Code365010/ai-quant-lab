@@ -10,6 +10,8 @@ MAX_WEIGHT = 0.20
 STOP_LOSS = 0.08
 MAX_HOLD_DAYS = 20
 FEE_RATE = 0.0006
+SLIPPAGE_RATE = 0.0005
+RISK_PER_TRADE = 0.005
 
 def load_state(path: Path) -> dict:
     if path.exists():
@@ -43,16 +45,18 @@ def process_latest_session(state: dict, close: pd.DataFrame, open_: pd.DataFrame
         lo = float(low.at[date, ticker]) if ticker in low.columns and pd.notna(low.at[date, ticker]) else op
         stop = float(pos["stop_price"])
         reason, fill = None, None
-        if op <= stop: reason, fill = "stop_loss_gap", op
-        elif lo <= stop: reason, fill = "stop_loss", stop
-        elif bool(exit_signal.at[prior, ticker]): reason, fill = "strategy_exit", op
-        elif int(pos["age"]) >= MAX_HOLD_DAYS: reason, fill = "max_hold", op
+        if op <= stop: reason, reference_fill = "stop_loss_gap", op
+        elif lo <= stop: reason, reference_fill = "stop_loss", stop
+        elif bool(exit_signal.at[prior, ticker]): reason, reference_fill = "strategy_exit", op
+        elif int(pos["age"]) >= MAX_HOLD_DAYS: reason, reference_fill = "max_hold", op
         if reason:
+            fill = reference_fill * (1 - SLIPPAGE_RATE)
             proceeds = float(pos["shares"]) * fill
             fee = proceeds * FEE_RATE
             cash += proceeds - fee
             trades.append({"date": date_s, "ticker": ticker, "side": "SELL", "shares": round(float(pos["shares"]), 6),
-                           "price": round(fill, 4), "fee": round(fee, 2), "reason": reason,
+                           "reference_price": round(reference_fill, 4), "price": round(fill, 4), "slippage_rate": SLIPPAGE_RATE,
+                           "fee": round(fee, 2), "reason": reason,
                            "pnl": round((fill - float(pos["entry_price"])) * float(pos["shares"]) - fee - float(pos["entry_fee"]), 2)})
             del positions[ticker]
             exited.add(ticker)
@@ -62,12 +66,15 @@ def process_latest_session(state: dict, close: pd.DataFrame, open_: pd.DataFrame
         if len(positions) >= MAX_POSITIONS: break
         if ticker in positions or ticker in exited or ticker not in open_.columns: continue
         if not bool(entry.at[prior, ticker]) or pd.isna(open_.at[date, ticker]): continue
-        price = float(open_.at[date, ticker])
-        if price <= 0: continue
+        reference_price = float(open_.at[date, ticker])
+        if reference_price <= 0: continue
+        price = reference_price * (1 + SLIPPAGE_RATE)
         marked = sum(float(p["shares"]) * (float(close.at[prior, t]) if pd.notna(close.at[prior, t]) else float(p["entry_price"]))
                      for t, p in positions.items() if t in close.columns)
         equity_before = cash + marked
-        budget = min(cash, equity_before * MAX_WEIGHT)
+        risk_budget = equity_before * RISK_PER_TRADE
+        risk_sized_budget = risk_budget / STOP_LOSS
+        budget = min(cash, equity_before * MAX_WEIGHT, risk_sized_budget)
         fee = budget * FEE_RATE
         shares = (budget - fee) / price
         if shares <= 0: continue
@@ -75,7 +82,8 @@ def process_latest_session(state: dict, close: pd.DataFrame, open_: pd.DataFrame
         positions[ticker] = {"shares": shares, "entry_price": price, "entry_date": date_s,
                              "stop_price": price * (1 - STOP_LOSS), "age": 0, "entry_fee": fee}
         trades.append({"date": date_s, "ticker": ticker, "side": "BUY", "shares": round(shares, 6),
-                       "price": round(price, 4), "fee": round(fee, 2), "reason": "signal_entry", "pnl": None})
+                       "reference_price": round(reference_price, 4), "price": round(price, 4), "slippage_rate": SLIPPAGE_RATE,
+                       "fee": round(fee, 2), "risk_budget": round(risk_budget, 2), "reason": "signal_entry", "pnl": None})
     market_value = 0.0
     holdings = []
     for ticker, pos in positions.items():
@@ -89,15 +97,33 @@ def process_latest_session(state: dict, close: pd.DataFrame, open_: pd.DataFrame
     equity = cash + market_value
     state["cash"] = round(cash, 2)
     state["last_processed_date"] = date_s
-    state["equity_history"].append({"date": date_s, "equity": round(equity, 2), "cash": round(cash, 2), "market_value": round(market_value, 2)})
+    benchmark_price = float(close.at[date, "SPY"]) if "SPY" in close.columns and pd.notna(close.at[date, "SPY"]) else None
+    if benchmark_price is not None and state.get("benchmark_start_price") is None:
+        state["benchmark_start_price"] = benchmark_price
+    history = state.setdefault("equity_history", [])
+    prior_peak = max([float(x.get("equity", STARTING_CASH)) for x in history] + [STARTING_CASH])
+    peak_equity = max(prior_peak, equity)
+    drawdown = equity / peak_equity - 1 if peak_equity else 0.0
+    state["equity_history"].append({"date": date_s, "equity": round(equity, 2), "cash": round(cash, 2),
+                                    "market_value": round(market_value, 2), "benchmark_price": benchmark_price,
+                                    "drawdown": round(drawdown, 6)})
     state["equity_history"] = state["equity_history"][-500:]
     state["trades"] = trades[-500:]
     state["snapshot"] = {"as_of": date_s, "cash": round(cash, 2), "market_value": round(market_value, 2),
                          "equity": round(equity, 2), "total_return": round(equity / STARTING_CASH - 1, 6),
                          "open_positions": len(holdings), "positions": holdings, "trades_count": len(trades),
                          "trades": trades[-50:], "status": "persistent_simulation", "starting_cash": STARTING_CASH,
-                         "rules": {"max_positions": MAX_POSITIONS, "max_position_weight": MAX_WEIGHT, "stop_loss": STOP_LOSS,
-                                   "max_hold_days": MAX_HOLD_DAYS, "fee_rate_per_side": FEE_RATE, "execution": "next session open"}}
+                         "benchmark_return": round(benchmark_price / state["benchmark_start_price"] - 1, 6)
+                             if benchmark_price is not None and state.get("benchmark_start_price") else None,
+                         "risk_metrics": {"current_drawdown": round(drawdown, 6),
+                                          "max_drawdown": round(min([float(x.get("drawdown", 0)) for x in state["equity_history"]]), 6),
+                                          "cash_pct": round(cash / equity, 6) if equity else 0.0,
+                                          "gross_exposure_pct": round(market_value / equity, 6) if equity else 0.0,
+                                          "risk_per_trade": RISK_PER_TRADE},
+                         "rules": {"max_positions": MAX_POSITIONS, "max_position_weight": MAX_WEIGHT,
+                                   "risk_per_trade": RISK_PER_TRADE, "stop_loss": STOP_LOSS,
+                                   "max_hold_days": MAX_HOLD_DAYS, "fee_rate_per_side": FEE_RATE,
+                                   "slippage_rate_per_side": SLIPPAGE_RATE, "execution": "next session open with modeled slippage"}}
     return state
 
 def save_state(path: Path, state: dict) -> None:
