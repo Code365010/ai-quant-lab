@@ -41,3 +41,8 @@ python scripts/download_data.py
 python scripts/run_backtest.py
 streamlit run app/dashboard.py
 ```
+
+
+## Virtual paper portfolio v0.3
+
+The daily report now includes a deterministic historical-replay portfolio initialized with $10,000 of virtual cash. It combines the existing momentum and mean-reversion entry/exit signals, simulates next-session-open entries, applies an 8% stop-loss, limits the book to five positions at 20% maximum initial equity weight per position, and records simulated fees and recent trades. This is a research aid only: it is not a broker paper account, does not persist live positions between independent report runs, and does not model all execution risks.
