@@ -22,3 +22,29 @@ st.subheader("Latest signals")
 for k,v in d.get("latest_signals",{}).items():st.write(f"**{k.replace('_',' ').title()}**: {', '.join(v) if v else 'None'}")
 with st.expander("Universe and run details"):
  st.write("Benchmark:",d.get("benchmark"));st.write("Tickers:",", ".join(d.get("tickers_downloaded",[])))
+
+st.divider()
+st.header("Paper portfolio · $10,000 virtual account")
+paper = d.get("paper_portfolio")
+if not paper:
+ st.info("Paper portfolio data will appear after the next successful research run.")
+else:
+ st.caption("Historical replay simulation · Not brokerage fills · No live orders")
+ pcols = st.columns(4)
+ pcols[0].metric("Portfolio equity", f'${paper.get("equity", 10000):,.2f}')
+ pcols[1].metric("Cash", f'${paper.get("cash", 10000):,.2f}')
+ pcols[2].metric("Total return", f'{paper.get("total_return", 0):.2%}')
+ pcols[3].metric("Open positions", paper.get("open_positions", 0))
+ st.caption(f"Simulated as of {paper.get('as_of', 'not available')} · {paper.get('trades_count', 0)} recorded trades")
+ st.write("**Open positions**")
+ if paper.get("positions"):
+  st.dataframe(paper["positions"], use_container_width=True, hide_index=True)
+ else:
+  st.info("No open positions in the latest replay.")
+ st.write("**Recent simulated trades**")
+ if paper.get("trades"):
+  st.dataframe(paper["trades"][-20:][::-1], use_container_width=True, hide_index=True)
+ else:
+  st.info("No simulated trades yet.")
+ st.write("**Risk rules**")
+ st.json(paper.get("rules", {}))
