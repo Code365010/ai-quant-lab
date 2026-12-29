@@ -8,6 +8,7 @@ import yfinance as yf
 
 from ai_quant_lab.strategies import build_signals
 from ai_quant_lab.backtest import run_strategy_backtest
+from ai_quant_lab.walk_forward import run_walk_forward
 from ai_quant_lab.paper import load_state, process_latest_session, save_state
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,6 +90,9 @@ def main():
         output["latest_signals"][name] = [
             ticker for ticker in close.columns if bool(signals[name].iloc[-1][ticker])
         ]
+
+    print("Running rolling walk-forward optimization...")
+    output["walk_forward"] = run_walk_forward(close, op, low, benchmark="SPY")
 
     state_path = ROOT / "reports/paper_state.json"
     paper_state = load_state(state_path)
