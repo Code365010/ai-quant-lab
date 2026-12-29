@@ -53,3 +53,12 @@ The daily report now includes a deterministic historical-replay portfolio initia
 The research report runs momentum and mean-reversion as separate portfolios with cash-based position sizing, next-session-open entries, prior-close exit signals, 8% stop-loss handling (including gap-through stops), 20% maximum position weights, modeled fees and slippage, and a normalized SPY comparison. The momentum holding limit is 20 sessions; mean reversion uses a 5-session limit. The dashboard displays strategy equity curves alongside SPY.
 
 These are still simplified historical simulations. They do not model intraday price paths beyond daily OHLC stop assumptions, partial fills, market impact, taxes, delisted securities, point-in-time universe membership, or all corporate actions. Results require independent review and out-of-sample validation before any capital allocation. Historical results are not forecasts.
+
+
+## Strategy optimization and walk-forward validation v0.5
+
+The daily research workflow now runs an expanding-window walk-forward evaluation for momentum and mean-reversion strategies. In each fold, a small predefined parameter grid is ranked using only the training window; the selected parameters are then evaluated on the next sequential test block. Test blocks are concatenated for aggregate out-of-sample return, annualized return, volatility, Sharpe, maximum drawdown, and SPY-relative return. The dashboard shows fold dates, selected parameters, and held-out results.
+
+Momentum candidates vary trend length, return lookback, relative-strength confirmation, and a broad-market regime filter. Mean-reversion candidates vary long-term trend, Bollinger width, and RSI threshold. The base strategy backtests remain visible separately from the walk-forward results.
+
+The drawdown calculation now includes initial capital as the starting high-water mark. This prevents first-period losses from being omitted. The walk-forward process is an initial research-grade safeguard, not a complete institutional validation framework: the parameter grid is deliberately small, the history is limited to the downloaded sample, the same historical universe may contain survivorship bias, and daily OHLC stop fills are simplified. Repeated strategy selection can still overfit. Review the complete fold results and require substantially more forward paper observations before considering any live use.
