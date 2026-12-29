@@ -41,6 +41,10 @@ else:
   st.dataframe(paper["positions"], use_container_width=True, hide_index=True)
  else:
   st.info("No open positions in the latest replay.")
+ history = paper.get("equity_history", [])
+ if history:
+  st.write("**Paper account equity history**")
+  st.line_chart(__import__("pandas").DataFrame(history).set_index("date")[["equity"]])
  st.write("**Recent simulated trades**")
  if paper.get("trades"):
   st.dataframe(paper["trades"][-20:][::-1], use_container_width=True, hide_index=True)
