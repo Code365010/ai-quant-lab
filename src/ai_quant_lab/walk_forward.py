@@ -102,12 +102,14 @@ def run_walk_forward(
                     best = {"params": params, "score": score, "train": train}
 
             signals = _signals(close, strategy, best["params"])
+            # Include the final training close so its signal can execute at the first test open.
+            test_execution_idx = close.index[start - 1:end]
             tested = run_strategy_backtest(
-                close.loc[test_idx],
-                open_.reindex(test_idx),
-                low.reindex(test_idx),
-                signals[strategy].reindex(test_idx),
-                signals[exit_name].reindex(test_idx),
+                close.loc[test_execution_idx],
+                open_.reindex(test_execution_idx),
+                low.reindex(test_execution_idx),
+                signals[strategy].reindex(test_execution_idx),
+                signals[exit_name].reindex(test_execution_idx),
                 benchmark=benchmark,
                 max_hold_days=max_hold,
             )
