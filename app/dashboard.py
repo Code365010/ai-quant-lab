@@ -34,6 +34,27 @@ with st.expander("Universe and run details"):
  st.write("Benchmark:",d.get("benchmark"));st.write("Tickers:",", ".join(d.get("tickers_downloaded",[])))
 
 st.divider()
+st.header("Walk-forward validation · out-of-sample")
+wf = d.get("walk_forward", {})
+if wf.get("status") != "complete":
+ st.info(wf.get("message", "Walk-forward validation will appear after a successful research run."))
+else:
+ st.caption(f'{wf.get("method", "Rolling validation")} · {wf.get("initial_training_observations", 0)} initial training observations · {wf.get("test_window_observations", 0)} observations per test block')
+ for name, result in wf.get("strategies", {}).items():
+  st.subheader(name.replace("_", " ").title())
+  oos = result.get("out_of_sample", {})
+  wcols = st.columns(5)
+  wcols[0].metric("OOS total return", f'{oos.get("total_return", 0):.1%}')
+  wcols[1].metric("OOS annualized", f'{oos.get("annualized_return", 0):.1%}')
+  wcols[2].metric("OOS Sharpe", f'{oos.get("sharpe", 0):.2f}')
+  wcols[3].metric("OOS max drawdown", f'{oos.get("max_drawdown", 0):.1%}')
+  wcols[4].metric("OOS excess vs SPY", f'{oos.get("excess_vs_spy", 0):+.1%}')
+  st.caption(f'{result.get("fold_count", 0)} sequential test folds · {result.get("candidate_count", 0)} parameter sets evaluated per fold · {oos.get("observations", 0)} OOS daily returns')
+  if result.get("folds"):
+   st.dataframe(pd.DataFrame(result["folds"]), use_container_width=True, hide_index=True)
+st.caption("Parameters are selected using each fold's past training data only. Test blocks are sequential and excluded from that fold's parameter selection. This is still a limited historical validation, not proof of future performance.")
+
+st.divider()
 st.header("Paper portfolio · $10,000 virtual account")
 paper = d.get("paper_portfolio")
 if not paper:
