@@ -1,7 +1,6 @@
 """Cash-based daily backtester with next-open fills, stops, costs and benchmark."""
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 from ai_quant_lab.strategies import stats
@@ -22,6 +21,7 @@ def run_strategy_backtest(
     entry_signals: pd.DataFrame,
     exit_signals: pd.DataFrame,
     benchmark: str = "SPY",
+    max_hold_days: int = MAX_HOLD_DAYS,
 ) -> dict:
     """Replay one strategy with cash accounting and signals known at prior close.
 
@@ -62,7 +62,7 @@ def run_strategy_backtest(
                 reason, reference = "stop_loss", stop
             elif bool(exit_signals.at[prior, ticker]):
                 reason, reference = "strategy_exit", op
-            elif pos["age"] + 1 >= MAX_HOLD_DAYS:
+            elif pos["age"] + 1 >= max_hold_days:
                 reason, reference = "max_hold", op
             if reason:
                 fill = reference * (1 - SLIPPAGE_RATE)
@@ -86,9 +86,11 @@ def run_strategy_backtest(
             if reference <= 0:
                 continue
             equity_before = cash + sum(
-                p["shares"] * float(close.at[prior, t])
+                p["shares"] * (
+                    p["entry"] if p.get("entry_day") == day else float(close.at[prior, t])
+                )
                 for t, p in positions.items()
-                if t in close.columns and pd.notna(close.at[prior, t])
+                if t in close.columns and (p.get("entry_day") == day or pd.notna(close.at[prior, t]))
             )
             budget = min(cash, equity_before * MAX_WEIGHT)
             if budget <= 0:
@@ -104,6 +106,7 @@ def run_strategy_backtest(
                 "entry": fill,
                 "stop": fill * (1 - STOP_LOSS),
                 "age": 0,
+                "entry_day": day,
             }
 
         # Include same-session stop events for newly opened and existing positions.
