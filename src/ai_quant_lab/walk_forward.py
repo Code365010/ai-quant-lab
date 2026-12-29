@@ -38,11 +38,14 @@ def _signals(close: pd.DataFrame, strategy: str, params: dict) -> dict:
 
 
 def _score(result: dict) -> float:
+    # Avoid selecting configurations with almost no completed training trades.
+    activity_penalty = 0.50 if int(result.get("round_trips", 0)) < 2 else 0.0
     # Reward return and risk-adjusted quality; penalize deep drawdowns.
     return (
         float(result.get("annualized_return", 0.0))
         + 0.05 * float(result.get("sharpe", 0.0))
         - 0.50 * abs(float(result.get("max_drawdown", 0.0)))
+        - activity_penalty
     )
 
 
@@ -124,6 +127,8 @@ def run_walk_forward(
                 "test_end": test_idx[-1].date().isoformat(),
                 "selected_parameters": best["params"],
                 "training_score": round(float(best["score"]), 5),
+                "training_round_trips": best["train"].get("round_trips", 0),
+                "oos_round_trips": tested.get("round_trips", 0),
                 "oos_return": tested["total_return"],
                 "oos_annualized_return": tested["annualized_return"],
                 "oos_sharpe": tested["sharpe"],
