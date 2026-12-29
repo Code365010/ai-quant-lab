@@ -156,6 +156,10 @@ def run_strategy_backtest(
         {"date": idx.date().isoformat(), "return": float(value)}
         for idx, value in strategy_returns.items()
     ]
+    strategy_stats["benchmark_daily_returns"] = [
+        {"date": idx.date().isoformat(), "return": float(value)}
+        for idx, value in benchmark_returns.items()
+    ]
     strategy_stats["equity_curve"] = [
         {"date": idx.date().isoformat(), "equity": round(float(row.equity), 2),
          "cash": round(float(row.cash), 2), "market_value": round(float(row.market_value), 2),
