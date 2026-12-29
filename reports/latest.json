@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-29T09:36:27.945663+00:00",
+  "generated_at": "2026-12-29T09:39:52.193889+00:00",
   "mode": "research_only",
   "benchmark": "SPY",
   "data_status": "complete",
   "data_failures": {},
   "strategies": {
     "momentum": {
-      "total_return": 0.30501057264696185,
-      "annualized_return": 0.14389521599402166,
-      "volatility": 0.16103928769231532,
-      "sharpe": 0.9158056501364651,
-      "max_drawdown": -0.16187920781900844
+      "total_return": 0.2682569800829626,
+      "annualized_return": 0.12751077544424683,
+      "volatility": 0.16128854078863974,
+      "sharpe": 0.8251549098425619,
+      "max_drawdown": -0.166597729354227
     },
     "mean_reversion": {
-      "total_return": 0.02905791207666719,
-      "annualized_return": 0.014570503115298061,
-      "volatility": 0.11623307453030032,
-      "sharpe": 0.18235951260334982,
-      "max_drawdown": -0.13060598091149656
+      "total_return": 0.015397919235086821,
+      "annualized_return": 0.007746694715828895,
+      "volatility": 0.11606958980044176,
+      "sharpe": 0.12431533851855024,
+      "max_drawdown": -0.13242948977012448
     }
   },
   "latest_signals": {
@@ -148,13 +148,23 @@
     ],
     "status": "persistent_simulation",
     "starting_cash": 10000.0,
+    "benchmark_return": 0.0,
+    "risk_metrics": {
+      "current_drawdown": 0.0,
+      "max_drawdown": 0.0,
+      "cash_pct": 0.0,
+      "gross_exposure_pct": 1.0,
+      "risk_per_trade": 0.005
+    },
     "rules": {
       "max_positions": 5,
       "max_position_weight": 0.2,
+      "risk_per_trade": 0.005,
       "stop_loss": 0.08,
       "max_hold_days": 20,
       "fee_rate_per_side": 0.0006,
-      "execution": "next session open"
+      "slippage_rate_per_side": 0.0005,
+      "execution": "next session open with modeled slippage"
     },
     "last_processed_date": "2026-12-28",
     "equity_history": [
@@ -162,7 +172,9 @@
         "date": "2026-12-28",
         "equity": 10031.87,
         "cash": 0.0,
-        "market_value": 10031.87
+        "market_value": 10031.87,
+        "benchmark_price": 738.5800170898438,
+        "drawdown": 0.0
       }
     ]
   },
