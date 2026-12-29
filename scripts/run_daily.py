@@ -9,6 +9,7 @@ import yfinance as yf
 from ai_quant_lab.strategies import build_signals
 from ai_quant_lab.backtest import run_strategy_backtest
 from ai_quant_lab.walk_forward import run_walk_forward
+from ai_quant_lab.rotation import build_rotation_signals, run_rotation_walk_forward
 from ai_quant_lab.paper import load_state, process_latest_session, save_state
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ def download_market_data(tickers, attempts=3):
         for attempt in range(attempts):
             try:
                 frame = yf.download(
-                    ticker, period="2y", interval="1d", auto_adjust=True,
+                    ticker, period="10y", interval="1d", auto_adjust=True,
                     progress=False, threads=False, group_by="column",
                 )
                 if frame.empty or "Close" not in frame or "Open" not in frame:
@@ -93,6 +94,16 @@ def main():
 
     print("Running rolling walk-forward optimization...")
     output["walk_forward"] = run_walk_forward(close, op, low, benchmark="SPY")
+
+    print("Running sector and defensive ETF rotation discovery...")
+    rotation_signals = build_rotation_signals(close, benchmark="SPY")
+    output["rotation"] = {
+        "latest_equity_signals": [
+            ticker for ticker in close.columns
+            if ticker != "SPY" and bool(rotation_signals["entry"].iloc[-1][ticker])
+        ],
+        "walk_forward": run_rotation_walk_forward(close, op, low, benchmark="SPY"),
+    }
 
     state_path = ROOT / "reports/paper_state.json"
     paper_state = load_state(state_path)
