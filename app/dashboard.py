@@ -36,6 +36,15 @@ else:
  pcols[1].metric("Cash", f'${paper.get("cash", 10000):,.2f}')
  pcols[2].metric("Total return", f'{paper.get("total_return", 0):.2%}')
  pcols[3].metric("Open positions", paper.get("open_positions", 0))
+ risk = paper.get("risk_metrics", {})
+ rcols = st.columns(4)
+ rcols[0].metric("Current drawdown", f'{risk.get("current_drawdown", 0):.2%}')
+ rcols[1].metric("Max drawdown", f'{risk.get("max_drawdown", 0):.2%}')
+ rcols[2].metric("Cash allocation", f'{risk.get("cash_pct", 0):.1%}')
+ rcols[3].metric("Invested exposure", f'{risk.get("gross_exposure_pct", 0):.1%}')
+ benchmark_return = paper.get("benchmark_return")
+ if benchmark_return is not None:
+  st.metric("SPY return since paper benchmark start", f'{benchmark_return:.2%}')
  st.caption(f"Simulated as of {paper.get('as_of', 'not available')} · {paper.get('trades_count', 0)} recorded trades")
  st.write("**Open positions**")
  if paper.get("positions"):
@@ -45,7 +54,16 @@ else:
  history = paper.get("equity_history", [])
  if history:
   st.write("**Paper account equity history**")
-  st.line_chart(pd.DataFrame(history).set_index("date")[["equity"]])
+  chart = pd.DataFrame(history).set_index("date")
+  chart_cols = ["equity"]
+  if "benchmark_price" in chart and chart["benchmark_price"].notna().any():
+   base = chart["benchmark_price"].dropna().iloc[0]
+   chart["SPY (normalized to $10k)"] = chart["benchmark_price"] / base * 10000
+   chart_cols.append("SPY (normalized to $10k)")
+  st.line_chart(chart[chart_cols])
+  st.write("**Drawdown history**")
+  if "drawdown" in chart:
+   st.line_chart(chart[["drawdown"]])
  st.write("**Recent simulated trades**")
  if paper.get("trades"):
   st.dataframe(paper["trades"][-20:][::-1], use_container_width=True, hide_index=True)
