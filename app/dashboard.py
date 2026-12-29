@@ -18,7 +18,16 @@ for col,(name,s) in zip(cols,d.get("strategies",{}).items()):
   st.metric("Total return",f'{s["total_return"]:.1%}')
   st.metric("Annualized return",f'{s["annualized_return"]:.1%}')
   st.metric("Max drawdown",f'{s["max_drawdown"]:.1%}')
-  st.metric("Sharpe (simplified)",f'{s["sharpe"]:.2f}')
+  st.metric("Sharpe (daily)",f'{s["sharpe"]:.2f}')
+  st.metric("SPY total return",f'{s.get("benchmark_total_return", 0):.1%}')
+  st.metric("Excess return vs SPY",f'{s.get("excess_return", 0):+.1%}')
+  st.caption(f'Backtest observations: {s.get("observations", 0)} daily returns')
+  curve = s.get("equity_curve", [])
+  benchmark_curve = s.get("benchmark_curve", [])
+  if curve and benchmark_curve:
+   strategy_line = pd.DataFrame(curve).set_index("date")[["equity"]].rename(columns={"equity":"Strategy"})
+   benchmark_line = pd.DataFrame(benchmark_curve).set_index("date")[["equity"]].rename(columns={"equity":"SPY"})
+   st.line_chart(strategy_line.join(benchmark_line, how="inner"))
 st.subheader("Latest signals")
 for k,v in d.get("latest_signals",{}).items():st.write(f"**{k.replace('_',' ').title()}**: {', '.join(v) if v else 'None'}")
 with st.expander("Universe and run details"):
