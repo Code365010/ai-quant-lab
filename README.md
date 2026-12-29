@@ -62,3 +62,12 @@ The daily research workflow now runs an expanding-window walk-forward evaluation
 Momentum candidates vary trend length, return lookback, relative-strength confirmation, and a broad-market regime filter. Mean-reversion candidates vary long-term trend, Bollinger width, and RSI threshold. The base strategy backtests remain visible separately from the walk-forward results.
 
 The drawdown calculation now includes initial capital as the starting high-water mark. This prevents first-period losses from being omitted. The walk-forward process is an initial research-grade safeguard, not a complete institutional validation framework: the parameter grid is deliberately small, the history is limited to the downloaded sample, the same historical universe may contain survivorship bias, and daily OHLC stop fills are simplified. Repeated strategy selection can still overfit. Review the complete fold results and require substantially more forward paper observations before considering any live use.
+
+
+## Strategy discovery engine v0.6
+
+The research workflow now includes a sector and defensive ETF rotation candidate. It ranks equity ETFs using weighted 3-, 6-, and 12-month momentum measured with a one-month skip, requires the broad-market benchmark and candidate ETF to be above their 200-session trends for equity exposure, and rotates to defensive ETFs when the benchmark trend is weak. The strategy is tested using the shared next-open cash-accounting simulator, modeled fees/slippage, stops, and SPY benchmark.
+
+The rotation candidate uses an expanding training window (five years by default), selects among nine predefined rank/weight configurations using training data only, and tests the selected configuration on sequential six-month held-out blocks. The data download window is extended to ten years and the ETF universe includes sector, style, international, and defensive funds.
+
+This remains an experimental candidate, not a discovered or proven SPY-beating strategy. Yahoo Finance history and adjusted OHLC fields require validation; the current universe is not point-in-time and may contain survivorship/selection bias. The rotation signal uses a daily ranking snapshot with next-open fills and a simplified five-position simulator, not a production monthly rebalance engine. The first eligible OOS report must be reviewed before making any performance claim. A long backtest is not a substitute for live forward paper observations.
