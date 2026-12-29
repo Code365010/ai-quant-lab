@@ -30,6 +30,52 @@ def process_latest_session(state: dict, close: pd.DataFrame, open_: pd.DataFrame
     prior = close.index[-2]
     date_s = date.date().isoformat()
     if state.get("last_processed_date") == date_s:
+        # Refresh marks and dashboard metrics without processing duplicate orders.
+        cash = float(state["cash"])
+        holdings = []
+        market_value = 0.0
+        for ticker, pos in state.setdefault("positions", {}).items():
+            price = float(close.at[date, ticker]) if ticker in close.columns and pd.notna(close.at[date, ticker]) else float(pos["entry_price"])
+            value = float(pos["shares"]) * price
+            market_value += value
+            holdings.append({"ticker": ticker, "shares": round(float(pos["shares"]), 6),
+                             "entry_price": round(float(pos["entry_price"]), 4), "last_price": round(price, 4),
+                             "market_value": round(value, 2), "stop_price": round(float(pos["stop_price"]), 4),
+                             "unrealized_pnl": round((price - float(pos["entry_price"])) * float(pos["shares"]) - float(pos["entry_fee"]), 2),
+                             "entry_date": pos["entry_date"], "holding_days": int(pos["age"])})
+        equity = cash + market_value
+        benchmark_price = float(close.at[date, "SPY"]) if "SPY" in close.columns and pd.notna(close.at[date, "SPY"]) else None
+        if benchmark_price is not None and state.get("benchmark_start_price") is None:
+            state["benchmark_start_price"] = benchmark_price
+            state["benchmark_start_date"] = date_s
+        history = state.setdefault("equity_history", [])
+        previous = [x for x in history if x.get("date") != date_s]
+        prior_peak = max([float(x.get("equity", STARTING_CASH)) for x in previous] + [STARTING_CASH])
+        drawdown = equity / max(prior_peak, equity) - 1 if max(prior_peak, equity) else 0.0
+        refreshed = {"date": date_s, "equity": round(equity, 2), "cash": round(cash, 2),
+                     "market_value": round(market_value, 2), "benchmark_price": benchmark_price,
+                     "drawdown": round(drawdown, 6)}
+        if history and history[-1].get("date") == date_s:
+            history[-1] = refreshed
+        else:
+            history.append(refreshed)
+        state["snapshot"] = {"as_of": date_s, "cash": round(cash, 2), "market_value": round(market_value, 2),
+                             "equity": round(equity, 2), "total_return": round(equity / STARTING_CASH - 1, 6),
+                             "open_positions": len(holdings), "positions": holdings,
+                             "trades_count": len(state.get("trades", [])), "trades": state.get("trades", [])[-50:],
+                             "status": "persistent_simulation", "starting_cash": STARTING_CASH,
+                             "benchmark_return": round(benchmark_price / state["benchmark_start_price"] - 1, 6)
+                                 if benchmark_price is not None and state.get("benchmark_start_price") else None,
+                             "risk_metrics": {"current_drawdown": round(drawdown, 6),
+                                              "max_drawdown": round(min([float(x.get("drawdown", 0)) for x in history]), 6),
+                                              "cash_pct": round(cash / equity, 6) if equity else 0.0,
+                                              "gross_exposure_pct": round(market_value / equity, 6) if equity else 0.0,
+                                              "risk_per_trade": RISK_PER_TRADE},
+                             "rules": {"max_positions": MAX_POSITIONS, "max_position_weight": MAX_WEIGHT,
+                                       "risk_per_trade": RISK_PER_TRADE, "stop_loss": STOP_LOSS,
+                                       "max_hold_days": MAX_HOLD_DAYS, "fee_rate_per_side": FEE_RATE,
+                                       "slippage_rate_per_side": SLIPPAGE_RATE,
+                                       "execution": "next session open with modeled slippage"}}
         return state
     cash = float(state["cash"])
     positions = state.setdefault("positions", {})
