@@ -101,3 +101,26 @@ else:
   st.info("No simulated trades yet.")
  st.write("**Risk rules**")
  st.json(paper.get("rules", {}))
+
+
+st.divider()
+st.header("ETF rotation discovery · experimental")
+rotation = d.get("rotation", {})
+rotation_wf = rotation.get("walk_forward", {})
+if rotation_wf.get("status") != "complete":
+ st.info(rotation_wf.get("message", "Rotation validation will appear after sufficient history is downloaded."))
+else:
+ roos = rotation_wf.get("out_of_sample", {})
+ st.caption(rotation_wf.get("method", "Expanding-window ETF rotation validation"))
+ rcols = st.columns(5)
+ rcols[0].metric("OOS total return", f'{roos.get("total_return", 0):.1%}')
+ rcols[1].metric("OOS annualized", f'{roos.get("annualized_return", 0):.1%}')
+ rcols[2].metric("OOS Sharpe", f'{roos.get("sharpe", 0):.2f}')
+ rcols[3].metric("OOS max drawdown", f'{roos.get("max_drawdown", 0):.1%}')
+ rcols[4].metric("OOS excess vs SPY", f'{roos.get("excess_vs_spy", 0):+.1%}')
+ st.caption(f'{rotation_wf.get("fold_count", 0)} held-out folds · {roos.get("observations", 0)} OOS daily observations · {rotation_wf.get("candidate_count", 0)} candidate configurations')
+ if rotation_wf.get("folds"):
+  st.dataframe(pd.DataFrame(rotation_wf["folds"]), use_container_width=True, hide_index=True)
+ st.write("**Latest selected ETFs**")
+ st.write(", ".join(rotation.get("latest_equity_signals", [])) or "No equity ETF entry signals")
+st.caption("Experimental research only. Long historical simulations do not establish a persistent edge. Review fold-level results and forward paper performance; no live orders are enabled.")
