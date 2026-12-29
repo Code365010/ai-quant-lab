@@ -102,7 +102,7 @@ def main():
                 if bool(entry.at[today, ticker]) and ticker not in held
             ][:max(0, 5 - len(remaining))]
             turnover = len(sells) + len(buys)
-            daily_returns.append(portfolio_return - turnover * 0.20 * 0.0006)
+            daily_returns.append(portfolio_return - turnover * 0.20 * 0.0011)
 
             held = {ticker: held[ticker] + 1 for ticker in remaining}
             for ticker in buys:
