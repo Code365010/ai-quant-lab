@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import streamlit as st
+import pandas as pd
 st.set_page_config(page_title="AI Quant Lab",page_icon="📈",layout="wide")
 st.title("AI Quant Lab")
 st.caption("Mobile research dashboard · Simulated research only · No brokerage execution")
@@ -44,7 +45,7 @@ else:
  history = paper.get("equity_history", [])
  if history:
   st.write("**Paper account equity history**")
-  st.line_chart(__import__("pandas").DataFrame(history).set_index("date")[["equity"]])
+  st.line_chart(pd.DataFrame(history).set_index("date")[["equity"]])
  st.write("**Recent simulated trades**")
  if paper.get("trades"):
   st.dataframe(paper["trades"][-20:][::-1], use_container_width=True, hide_index=True)
