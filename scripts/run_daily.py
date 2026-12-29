@@ -7,13 +7,14 @@ import pandas as pd
 import yfinance as yf
 
 from ai_quant_lab.strategies import build_signals, stats
+from ai_quant_lab.paper import simulate_paper_portfolio
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def download_market_data(tickers, attempts=3):
     """Download symbols separately to avoid yfinance multi-ticker/thread lock failures."""
-    closes, opens, failures = {}, {}, {}
+    closes, opens, lows, failures = {}, {}, {}, {}
     for ticker in tickers:
         last_error = None
         for attempt in range(attempts):
@@ -26,15 +27,18 @@ def download_market_data(tickers, attempts=3):
                     raise ValueError("empty data or missing Open/Close columns")
                 close = frame["Close"]
                 op = frame["Open"]
+                low = frame["Low"]
                 if isinstance(close, pd.DataFrame):
                     close = close.iloc[:, 0]
                     op = op.iloc[:, 0]
+                    low = low.iloc[:, 0]
                 close = close.dropna()
                 op = op.reindex(close.index)
                 if len(close) < 200:
                     raise ValueError(f"only {len(close)} usable daily rows; need at least 200")
                 closes[ticker] = close.rename(ticker)
                 opens[ticker] = op.rename(ticker)
+                lows[ticker] = low.reindex(close.index).rename(ticker)
                 last_error = None
                 break
             except Exception as exc:
@@ -49,12 +53,13 @@ def download_market_data(tickers, attempts=3):
         raise RuntimeError(f"Required SPY benchmark unavailable: {failures.get('SPY', 'no usable data')}")
     close_df = pd.concat(closes.values(), axis=1).sort_index().dropna(how="all")
     open_df = pd.concat(opens.values(), axis=1).reindex(close_df.index)
-    return close_df, open_df, failures
+    low_df = pd.concat(lows.values(), axis=1).reindex(close_df.index)
+    return close_df, open_df, low_df, failures
 
 
 def main():
     tickers = [x.strip() for x in (ROOT / "config/universe.txt").read_text().splitlines() if x.strip()]
-    close, op, failures = download_market_data(tickers)
+    close, op, low, failures = download_market_data(tickers)
     signals = build_signals(close)
     output = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -108,6 +113,7 @@ def main():
             ticker for ticker in close.columns if bool(entry.iloc[-1][ticker])
         ]
 
+    output["paper_portfolio"] = simulate_paper_portfolio(close, op, low, signals)
     output["tickers_downloaded"] = list(close.columns)
     output["observations"] = int(len(close))
     report_path = ROOT / "reports/latest.json"
