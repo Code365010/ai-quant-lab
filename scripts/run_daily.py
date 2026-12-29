@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 from ai_quant_lab.strategies import build_signals, stats
-from ai_quant_lab.paper import simulate_paper_portfolio
+from ai_quant_lab.paper import load_state, process_latest_session, save_state
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -113,7 +113,17 @@ def main():
             ticker for ticker in close.columns if bool(entry.iloc[-1][ticker])
         ]
 
-    output["paper_portfolio"] = simulate_paper_portfolio(close, op, low, signals)
+    state_path = ROOT / "reports/paper_state.json"
+    paper_state = load_state(state_path)
+    paper_state = process_latest_session(paper_state, close, op, low, signals)
+    save_state(state_path, paper_state)
+    output["paper_portfolio"] = paper_state.get("snapshot", {
+        "status": "initialized", "starting_cash": 10000.0, "cash": paper_state["cash"],
+        "equity": paper_state["cash"], "total_return": 0.0, "open_positions": 0,
+        "positions": [], "trades": paper_state.get("trades", [])[-50:], "trades_count": len(paper_state.get("trades", []))
+    })
+    output["paper_portfolio"]["last_processed_date"] = paper_state.get("last_processed_date")
+    output["paper_portfolio"]["equity_history"] = paper_state.get("equity_history", [])
     output["tickers_downloaded"] = list(close.columns)
     output["observations"] = int(len(close))
     report_path = ROOT / "reports/latest.json"
