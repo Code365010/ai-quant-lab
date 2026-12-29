@@ -46,3 +46,10 @@ streamlit run app/dashboard.py
 ## Virtual paper portfolio v0.3
 
 The daily report now includes a deterministic historical-replay portfolio initialized with $10,000 of virtual cash. It combines the existing momentum and mean-reversion entry/exit signals, simulates next-session-open entries, applies an 8% stop-loss, limits the book to five positions at 20% maximum initial equity weight per position, and records simulated fees and recent trades. This is a research aid only: it is not a broker paper account, does not persist live positions between independent report runs, and does not model all execution risks.
+
+
+## Quant validation engine v0.4
+
+The research report runs momentum and mean-reversion as separate portfolios with cash-based position sizing, next-session-open entries, prior-close exit signals, 8% stop-loss handling (including gap-through stops), 20% maximum position weights, modeled fees and slippage, and a normalized SPY comparison. The momentum holding limit is 20 sessions; mean reversion uses a 5-session limit. The dashboard displays strategy equity curves alongside SPY.
+
+These are still simplified historical simulations. They do not model intraday price paths beyond daily OHLC stop assumptions, partial fills, market impact, taxes, delisted securities, point-in-time universe membership, or all corporate actions. Results require independent review and out-of-sample validation before any capital allocation. Historical results are not forecasts.
