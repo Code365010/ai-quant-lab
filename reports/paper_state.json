@@ -187,29 +187,29 @@
     },
     {
       "date": "2026-12-29",
-      "equity": 9970.99,
+      "equity": 9973.57,
       "cash": 6132.34,
-      "market_value": 3838.65,
-      "benchmark_price": 735.739990234375,
-      "drawdown": -0.006069
+      "market_value": 3841.23,
+      "benchmark_price": 736.27001953125,
+      "drawdown": -0.005811
     }
   ],
   "snapshot": {
     "as_of": "2026-12-29",
     "cash": 6132.34,
-    "market_value": 3838.65,
-    "equity": 9970.99,
-    "total_return": -0.002901,
+    "market_value": 3841.23,
+    "equity": 9973.57,
+    "total_return": -0.002643,
     "open_positions": 4,
     "positions": [
       {
         "ticker": "META",
         "shares": 2.736343,
         "entry_price": 726.4,
-        "last_price": 722.03,
-        "market_value": 1975.72,
+        "last_price": 722.07,
+        "market_value": 1975.83,
         "stop_price": 668.288,
-        "unrealized_pnl": -13.15,
+        "unrealized_pnl": -13.04,
         "entry_date": "2026-12-28",
         "holding_days": 1
       },
@@ -217,10 +217,10 @@
         "ticker": "XLRE",
         "shares": 13.83428,
         "entry_price": 45.1626,
-        "last_price": 44.875,
-        "market_value": 620.81,
+        "last_price": 44.87,
+        "market_value": 620.74,
         "stop_price": 41.5496,
-        "unrealized_pnl": -4.35,
+        "unrealized_pnl": -4.42,
         "entry_date": "2026-12-29",
         "holding_days": 0
       },
@@ -228,10 +228,10 @@
         "ticker": "IGV",
         "shares": 5.960399,
         "entry_price": 104.8224,
-        "last_price": 104.26,
-        "market_value": 621.43,
+        "last_price": 104.66,
+        "market_value": 623.82,
         "stop_price": 96.4366,
-        "unrealized_pnl": -3.73,
+        "unrealized_pnl": -1.34,
         "entry_date": "2026-12-29",
         "holding_days": 0
       },
@@ -239,10 +239,10 @@
         "ticker": "VNQ",
         "shares": 6.371539,
         "entry_price": 98.019,
-        "last_price": 97.415,
-        "market_value": 620.68,
+        "last_price": 97.44,
+        "market_value": 620.84,
         "stop_price": 90.1775,
-        "unrealized_pnl": -4.22,
+        "unrealized_pnl": -4.06,
         "entry_date": "2026-12-29",
         "holding_days": 0
       }
@@ -389,12 +389,12 @@
     ],
     "status": "persistent_simulation",
     "starting_cash": 10000.0,
-    "benchmark_return": -0.003845,
+    "benchmark_return": -0.003128,
     "risk_metrics": {
-      "current_drawdown": -0.006069,
-      "max_drawdown": -0.006069,
-      "cash_pct": 0.615018,
-      "gross_exposure_pct": 0.384982,
+      "current_drawdown": -0.005811,
+      "max_drawdown": -0.005811,
+      "cash_pct": 0.614859,
+      "gross_exposure_pct": 0.385141,
       "risk_per_trade": 0.005
     },
     "rules": {
