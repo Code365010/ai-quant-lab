@@ -1,40 +1,48 @@
 {
   "version": 1,
   "starting_cash": 10000.0,
-  "cash": 6132.34,
-  "last_processed_date": "2026-12-29",
+  "cash": 5507.19,
+  "last_processed_date": "2026-12-30",
   "positions": {
     "META": {
       "shares": 2.736342540282349,
       "entry_price": 726.4000244140625,
       "entry_date": "2026-12-28",
       "stop_price": 668.2880224609376,
-      "age": 1,
+      "age": 2,
       "entry_fee": 1.1933235669799898
     },
-    "XLRE": {
-      "shares": 13.834279870149278,
-      "entry_price": 45.16256938934326,
-      "entry_date": "2026-12-29",
-      "stop_price": 41.5495638381958,
+    "QQQ": {
+      "shares": 0.9209250976131752,
+      "entry_price": 676.6981653442382,
+      "entry_date": "2026-12-30",
+      "stop_price": 622.5623121166992,
       "age": 0,
-      "entry_fee": 0.3751000347731907
+      "entry_fee": 0.37413747687070187
     },
-    "IGV": {
-      "shares": 5.9603993687756045,
-      "entry_price": 104.82238164138793,
-      "entry_date": "2026-12-29",
-      "stop_price": 96.4365911100769,
+    "XLI": {
+      "shares": 3.684632935946642,
+      "entry_price": 169.09449950408936,
+      "entry_date": "2026-12-30",
+      "stop_price": 155.5669395437622,
       "age": 0,
-      "entry_fee": 0.3750950114281874
+      "entry_fee": 0.374055130374333
     },
-    "VNQ": {
-      "shares": 6.371539445178945,
-      "entry_price": 98.01898622131347,
-      "entry_date": "2026-12-29",
-      "stop_price": 90.1774673236084,
+    "XLE": {
+      "shares": 9.920736060360074,
+      "entry_price": 62.80138545799255,
+      "entry_date": "2026-12-30",
+      "stop_price": 57.77727462135315,
       "age": 0,
-      "entry_fee": 0.37494406869254565
+      "entry_fee": 0.3740460092177383
+    },
+    "XLU": {
+      "shares": 14.316075019821012,
+      "entry_price": 43.531753320693966,
+      "entry_date": "2026-12-30",
+      "stop_price": 40.04921305503845,
+      "age": 0,
+      "entry_fee": 0.37414679584754684
     }
   },
   "trades": [
@@ -174,6 +182,94 @@
       "risk_budget": 49.99,
       "reason": "signal_entry",
       "pnl": null
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "XLRE",
+      "side": "SELL",
+      "shares": 13.83428,
+      "reference_price": 44.87,
+      "price": 44.8476,
+      "slippage_rate": 0.0005,
+      "fee": 0.37,
+      "reason": "strategy_exit",
+      "pnl": -5.11
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "IGV",
+      "side": "SELL",
+      "shares": 5.960399,
+      "reference_price": 105.58,
+      "price": 105.5272,
+      "slippage_rate": 0.0005,
+      "fee": 0.38,
+      "reason": "strategy_exit",
+      "pnl": 3.45
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "VNQ",
+      "side": "SELL",
+      "shares": 6.371539,
+      "reference_price": 97.44,
+      "price": 97.3913,
+      "slippage_rate": 0.0005,
+      "fee": 0.37,
+      "reason": "strategy_exit",
+      "pnl": -4.75
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "QQQ",
+      "side": "BUY",
+      "shares": 0.920925,
+      "reference_price": 676.36,
+      "price": 676.6982,
+      "slippage_rate": 0.0005,
+      "fee": 0.37,
+      "risk_budget": 49.88,
+      "reason": "signal_entry",
+      "pnl": null
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "XLI",
+      "side": "BUY",
+      "shares": 3.684633,
+      "reference_price": 169.01,
+      "price": 169.0945,
+      "slippage_rate": 0.0005,
+      "fee": 0.37,
+      "risk_budget": 49.87,
+      "reason": "signal_entry",
+      "pnl": null
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "XLE",
+      "side": "BUY",
+      "shares": 9.920736,
+      "reference_price": 62.77,
+      "price": 62.8014,
+      "slippage_rate": 0.0005,
+      "fee": 0.37,
+      "risk_budget": 49.87,
+      "reason": "signal_entry",
+      "pnl": null
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "XLU",
+      "side": "BUY",
+      "shares": 14.316075,
+      "reference_price": 43.51,
+      "price": 43.5318,
+      "slippage_rate": 0.0005,
+      "fee": 0.37,
+      "risk_budget": 49.89,
+      "reason": "signal_entry",
+      "pnl": null
     }
   ],
   "equity_history": [
@@ -192,62 +288,81 @@
       "market_value": 3841.23,
       "benchmark_price": 736.27001953125,
       "drawdown": -0.005811
+    },
+    {
+      "date": "2026-12-30",
+      "equity": 9909.45,
+      "cash": 5507.19,
+      "market_value": 4402.26,
+      "benchmark_price": 729.6099853515625,
+      "drawdown": -0.012203
     }
   ],
   "snapshot": {
-    "as_of": "2026-12-29",
-    "cash": 6132.34,
-    "market_value": 3841.23,
-    "equity": 9973.57,
-    "total_return": -0.002643,
-    "open_positions": 4,
+    "as_of": "2026-12-30",
+    "cash": 5507.19,
+    "market_value": 4402.26,
+    "equity": 9909.45,
+    "total_return": -0.009055,
+    "open_positions": 5,
     "positions": [
       {
         "ticker": "META",
         "shares": 2.736343,
         "entry_price": 726.4,
-        "last_price": 722.07,
-        "market_value": 1975.83,
+        "last_price": 705.19,
+        "market_value": 1929.64,
         "stop_price": 668.288,
-        "unrealized_pnl": -13.04,
+        "unrealized_pnl": -59.23,
         "entry_date": "2026-12-28",
-        "holding_days": 1
+        "holding_days": 2
       },
       {
-        "ticker": "XLRE",
-        "shares": 13.83428,
-        "entry_price": 45.1626,
-        "last_price": 44.87,
-        "market_value": 620.74,
-        "stop_price": 41.5496,
-        "unrealized_pnl": -4.42,
-        "entry_date": "2026-12-29",
+        "ticker": "QQQ",
+        "shares": 0.920925,
+        "entry_price": 676.6982,
+        "last_price": 669.63,
+        "market_value": 616.68,
+        "stop_price": 622.5623,
+        "unrealized_pnl": -6.88,
+        "entry_date": "2026-12-30",
         "holding_days": 0
       },
       {
-        "ticker": "IGV",
-        "shares": 5.960399,
-        "entry_price": 104.8224,
-        "last_price": 104.66,
-        "market_value": 623.82,
-        "stop_price": 96.4366,
-        "unrealized_pnl": -1.34,
-        "entry_date": "2026-12-29",
+        "ticker": "XLI",
+        "shares": 3.684633,
+        "entry_price": 169.0945,
+        "last_price": 167.89,
+        "market_value": 618.61,
+        "stop_price": 155.5669,
+        "unrealized_pnl": -4.81,
+        "entry_date": "2026-12-30",
         "holding_days": 0
       },
       {
-        "ticker": "VNQ",
-        "shares": 6.371539,
-        "entry_price": 98.019,
-        "last_price": 97.44,
-        "market_value": 620.84,
-        "stop_price": 90.1775,
-        "unrealized_pnl": -4.06,
-        "entry_date": "2026-12-29",
+        "ticker": "XLE",
+        "shares": 9.920736,
+        "entry_price": 62.8014,
+        "last_price": 62.67,
+        "market_value": 621.73,
+        "stop_price": 57.7773,
+        "unrealized_pnl": -1.68,
+        "entry_date": "2026-12-30",
+        "holding_days": 0
+      },
+      {
+        "ticker": "XLU",
+        "shares": 14.316075,
+        "entry_price": 43.5318,
+        "last_price": 43.0,
+        "market_value": 615.59,
+        "stop_price": 40.0492,
+        "unrealized_pnl": -7.99,
+        "entry_date": "2026-12-30",
         "holding_days": 0
       }
     ],
-    "trades_count": 12,
+    "trades_count": 19,
     "trades": [
       {
         "date": "2026-12-28",
@@ -385,16 +500,104 @@
         "risk_budget": 49.99,
         "reason": "signal_entry",
         "pnl": null
+      },
+      {
+        "date": "2026-12-30",
+        "ticker": "XLRE",
+        "side": "SELL",
+        "shares": 13.83428,
+        "reference_price": 44.87,
+        "price": 44.8476,
+        "slippage_rate": 0.0005,
+        "fee": 0.37,
+        "reason": "strategy_exit",
+        "pnl": -5.11
+      },
+      {
+        "date": "2026-12-30",
+        "ticker": "IGV",
+        "side": "SELL",
+        "shares": 5.960399,
+        "reference_price": 105.58,
+        "price": 105.5272,
+        "slippage_rate": 0.0005,
+        "fee": 0.38,
+        "reason": "strategy_exit",
+        "pnl": 3.45
+      },
+      {
+        "date": "2026-12-30",
+        "ticker": "VNQ",
+        "side": "SELL",
+        "shares": 6.371539,
+        "reference_price": 97.44,
+        "price": 97.3913,
+        "slippage_rate": 0.0005,
+        "fee": 0.37,
+        "reason": "strategy_exit",
+        "pnl": -4.75
+      },
+      {
+        "date": "2026-12-30",
+        "ticker": "QQQ",
+        "side": "BUY",
+        "shares": 0.920925,
+        "reference_price": 676.36,
+        "price": 676.6982,
+        "slippage_rate": 0.0005,
+        "fee": 0.37,
+        "risk_budget": 49.88,
+        "reason": "signal_entry",
+        "pnl": null
+      },
+      {
+        "date": "2026-12-30",
+        "ticker": "XLI",
+        "side": "BUY",
+        "shares": 3.684633,
+        "reference_price": 169.01,
+        "price": 169.0945,
+        "slippage_rate": 0.0005,
+        "fee": 0.37,
+        "risk_budget": 49.87,
+        "reason": "signal_entry",
+        "pnl": null
+      },
+      {
+        "date": "2026-12-30",
+        "ticker": "XLE",
+        "side": "BUY",
+        "shares": 9.920736,
+        "reference_price": 62.77,
+        "price": 62.8014,
+        "slippage_rate": 0.0005,
+        "fee": 0.37,
+        "risk_budget": 49.87,
+        "reason": "signal_entry",
+        "pnl": null
+      },
+      {
+        "date": "2026-12-30",
+        "ticker": "XLU",
+        "side": "BUY",
+        "shares": 14.316075,
+        "reference_price": 43.51,
+        "price": 43.5318,
+        "slippage_rate": 0.0005,
+        "fee": 0.37,
+        "risk_budget": 49.89,
+        "reason": "signal_entry",
+        "pnl": null
       }
     ],
     "status": "persistent_simulation",
     "starting_cash": 10000.0,
-    "benchmark_return": -0.003128,
+    "benchmark_return": -0.012145,
     "risk_metrics": {
-      "current_drawdown": -0.005811,
-      "max_drawdown": -0.005811,
-      "cash_pct": 0.614859,
-      "gross_exposure_pct": 0.385141,
+      "current_drawdown": -0.012203,
+      "max_drawdown": -0.012203,
+      "cash_pct": 0.555752,
+      "gross_exposure_pct": 0.444248,
       "risk_per_trade": 0.005
     },
     "rules": {
