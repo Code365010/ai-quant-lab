@@ -328,7 +328,7 @@
       "cash": 5514.93,
       "market_value": 4367.23,
       "benchmark_price": 723.4099731445312,
-      "drawdown": -0.014923
+      "drawdown": -0.014924
     }
   ],
   "snapshot": {
@@ -652,10 +652,10 @@
     "starting_cash": 10000.0,
     "benchmark_return": -0.020539,
     "risk_metrics": {
-      "current_drawdown": -0.014923,
-      "max_drawdown": -0.014923,
-      "cash_pct": 0.55807,
-      "gross_exposure_pct": 0.44193,
+      "current_drawdown": -0.014924,
+      "max_drawdown": -0.014924,
+      "cash_pct": 0.558069,
+      "gross_exposure_pct": 0.441931,
       "risk_per_trade": 0.005
     },
     "rules": {
